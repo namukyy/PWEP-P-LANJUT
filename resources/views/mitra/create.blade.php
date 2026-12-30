@@ -20,31 +20,54 @@
                     <!-- Nama Pemilik -->
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-dark">Nama pemilik</label>
-                        <input type="text" name="nama_pemilik" class="form-control py-2 rounded-3 bg-light" placeholder="Nama lengkap pemilik kost" required>
+                        <input type="text" name="nama_pemilik" class="form-control py-2 rounded-3 bg-light" placeholder="Nama lengkap pemilik kost" value="{{ old('nama_pemilik') }}" required>
                     </div>
 
                     <!-- Nama Kost -->
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-dark">Nama kost</label>
-                        <input type="text" name="nama_kost" class="form-control py-2 rounded-3 bg-light" placeholder="Contoh: Kos Melati, Kos Teratai" required>
+                        <input type="text" name="nama_kost" class="form-control py-2 rounded-3 bg-light" placeholder="Contoh: Kos Melati, Kos Teratai" value="{{ old('nama_kost') }}" required>
                     </div>
 
                     <!-- Alamat -->
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-dark">Alamat (RT 07 Trini)</label>
-                        <input type="text" name="alamat" class="form-control py-2 rounded-3 bg-light" placeholder="Jl. Trini / Gang / No. Rumah" required>
+                        <input type="text" name="alamat" class="form-control py-2 rounded-3 bg-light" placeholder="Jl. Trini / Gang / No. Rumah" value="{{ old('alamat') }}" required>
                     </div>
 
                     <!-- Nomor WhatsApp -->
                     <div class="mb-3">
                         <label class="form-label small fw-bold text-dark">Nomor WhatsApp</label>
-                        <input type="text" name="whatsapp" class="form-control py-2 rounded-3 bg-light" placeholder="08xxxxxxxxxx" required>
+                        <input type="text" name="whatsapp" class="form-control py-2 rounded-3 bg-light" placeholder="08xxxxxxxxxx" value="{{ old('whatsapp') }}" required>
+                    </div>
+
+                    <!-- Email akun pemilik -->
+                    <div class="mb-3">
+                        <label class="form-label small fw-bold text-dark">Email</label>
+                        <input type="email" name="email" class="form-control py-2 rounded-3 bg-light" placeholder="email@contoh.com" value="{{ old('email') }}" required>
+                        <div class="form-text">Dipakai admin untuk membuat akun pemilik setelah pengajuan disetujui.</div>
+                    </div>
+
+                    <!-- Tipe & Harga -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-dark">Tipe kost</label>
+                            <select name="tipe" class="form-select py-2 rounded-3 bg-light" required>
+                                <option value="Putra" {{ old('tipe', 'Putra') === 'Putra' ? 'selected' : '' }}>Putra</option>
+                                <option value="Putri" {{ old('tipe') === 'Putri' ? 'selected' : '' }}>Putri</option>
+                                <option value="Campur" {{ old('tipe') === 'Campur' ? 'selected' : '' }}>Campur</option>
+                            </select>
+                        </div>
+                        <div class="col-sm-6">
+                            <label class="form-label small fw-bold text-dark">Harga sewa / bulan (Rp)</label>
+                            <input type="number" name="harga_per_bulan" class="form-control py-2 rounded-3 bg-light" placeholder="Contoh: 850000" min="100000" value="{{ old('harga_per_bulan') }}" required>
+                        </div>
                     </div>
 
                     <!-- Jumlah Kamar -->
                     <div class="mb-4">
                         <label class="form-label small fw-bold text-dark">Jumlah kamar</label>
-                        <input type="number" name="jumlah_kamar" class="form-control py-2 rounded-3 bg-light" placeholder="Contoh: 10" min="1" required>
+                        <input type="number" name="jumlah_kamar" class="form-control py-2 rounded-3 bg-light" placeholder="Contoh: 10" min="1" max="100" value="{{ old('jumlah_kamar') }}" required>
                     </div>
 
                     <button type="submit" class="btn btn-amber w-100 py-3 fw-bold rounded-3 shadow-sm">

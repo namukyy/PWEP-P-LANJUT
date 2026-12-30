@@ -4,8 +4,13 @@
 /storage/*.key
 /vendor
 .env
-.env.backup
-.env.production
+.env.*
+!.env.example
+/database/*.sqlite
+/database/*.sqlite-*
+/database/*.sqlite-journal
+# Data survei asli berisi nama, alamat, dan WhatsApp pemilik kost (PII)
+/database/kost_trini_real.sql
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml

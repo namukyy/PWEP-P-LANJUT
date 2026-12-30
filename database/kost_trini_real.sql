@@ -9,14 +9,14 @@ CREATE DATABASE IF NOT EXISTS `kost_trini` CHARACTER SET utf8mb4 COLLATE utf8mb4
 USE `kost_trini`;
 
 -- --------------------------------------------------------
--- 1. Struktur Tabel `kost`
+-- 1. Struktur Tabel `legacy_kost`
 -- --------------------------------------------------------
 DROP TABLE IF EXISTS `kost_fasilitas`;
 DROP TABLE IF EXISTS `fasilitas`;
-DROP TABLE IF EXISTS `kost`;
+DROP TABLE IF EXISTS `legacy_kost`;
 DROP TABLE IF EXISTS `admin_users`;
 
-CREATE TABLE `kost` (
+CREATE TABLE `legacy_kost` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `nama_kost` VARCHAR(150) NOT NULL,
   `tipe` ENUM('Putra', 'Putri', 'Campur') NOT NULL,
@@ -54,7 +54,7 @@ CREATE TABLE `kost_fasilitas` (
   `kost_id` INT NOT NULL,
   `fasilitas_id` INT NOT NULL,
   PRIMARY KEY (`kost_id`, `fasilitas_id`),
-  FOREIGN KEY (`kost_id`) REFERENCES `kost`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`kost_id`) REFERENCES `legacy_kost`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`fasilitas_id`) REFERENCES `fasilitas`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -86,14 +86,10 @@ INSERT INTO `fasilitas` (`id`, `nama_fasilitas`, `kategori`, `icon`) VALUES
 (11, 'Akses Bebas 24 Jam', 'Umum', 'fa-clock'),
 (12, 'Air Sumur Jernih & Lancar', 'Umum', 'fa-faucet-drip');
 
--- Admin Default (Password: admin123)
-INSERT INTO `admin_users` (`id`, `username`, `password`, `nama_lengkap`) VALUES
-(1, 'admin', '$2y$10$wT.fBkWgP08e/GZszf1.5.kYjS9LwXJbV33/n1W/6Y0hC4wS9Wb.O', 'Administrator Kost Trini');
-
 -- ========================================================
 -- DATA ASLI SURVEI KOST TRINI (HASIL LAPANGAN)
 -- ========================================================
-INSERT INTO `kost` (`id`, `nama_kost`, `tipe`, `harga_per_bulan`, `alamat`, `area`, `jarak_kampus`, `ukuran_kamar`, `tipe_listrik`, `sisa_kamar`, `total_kamar`, `rating`, `deskripsi`, `foto_utama`, `whatsapp_pemilik`, `nama_pemilik`, `is_featured`) VALUES
+INSERT INTO `legacy_kost` (`id`, `nama_kost`, `tipe`, `harga_per_bulan`, `alamat`, `area`, `jarak_kampus`, `ukuran_kamar`, `tipe_listrik`, `sisa_kamar`, `total_kamar`, `rating`, `deskripsi`, `foto_utama`, `whatsapp_pemilik`, `nama_pemilik`, `is_featured`) VALUES
 
 -- 1. Kost Bu Eni (Cowok, 30 Kamar, Free Wifi & Listrik, KM Dalam & Luar)
 (1, 'Kost Putra Bu Eni Trini', 'Putra', 450000, 'Jl. Trini Indah No. 18, RT 04/RW 15, Sinduadi, Mlati, Sleman', 'Trini, Sinduadi', '3 Menit ke Kampus 1 UTY', '3 x 3.5 m', 'Termasuk Listrik', 4, 30, 4.8, 

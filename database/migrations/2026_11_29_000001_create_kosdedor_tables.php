@@ -8,7 +8,14 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('kosts', function (Blueprint $table) {
+        // File SQL data survei lama masih membuat tabel legacy bernama `kost`.
+        // Amankan dulu agar tidak bentrok dengan tabel aplikasi `kost` yang baru.
+        if (Schema::hasTable('kost') && Schema::hasColumn('kost', 'sisa_kamar') && !Schema::hasTable('legacy_kost')) {
+            Schema::rename('kost', 'legacy_kost');
+        }
+
+        // Semua nama tabel ditulis tunggal (tidak memakai pluralisasi bawaan Laravel).
+        Schema::create('kost', function (Blueprint $table) {
             $table->id();
             $table->string('nama_kost');
             $table->enum('tipe', ['Putra', 'Putri', 'Campur'])->default('Putra');
@@ -29,16 +36,16 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('kamars', function (Blueprint $table) {
+        Schema::create('kamar', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('kost_id')->constrained('kosts')->onDelete('cascade');
+            $table->foreignId('kost_id')->constrained('kost')->onDelete('cascade');
             $table->string('kode_kamar');
             $table->integer('harga');
             $table->enum('status', ['Tersedia', 'Penuh'])->default('Tersedia');
             $table->timestamps();
         });
 
-        Schema::create('pengajuan_mitras', function (Blueprint $table) {
+        Schema::create('pengajuan_mitra', function (Blueprint $table) {
             $table->id();
             $table->string('nama_pemilik');
             $table->string('nama_kost');
@@ -49,9 +56,9 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('pesan_negos', function (Blueprint $table) {
+        Schema::create('pesan_nego', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('kost_id')->nullable()->constrained('kosts')->onDelete('set null');
+            $table->foreignId('kost_id')->nullable()->constrained('kost')->onDelete('set null');
             $table->string('nama_pengirim');
             $table->string('whatsapp_pengirim')->nullable();
             $table->string('kode_kamar')->nullable();
@@ -60,7 +67,7 @@ return new class extends Migration
             $table->timestamps();
         });
 
-        Schema::create('kendala_penggunas', function (Blueprint $table) {
+        Schema::create('kendala_pengguna', function (Blueprint $table) {
             $table->id();
             $table->string('nama_pelapor');
             $table->text('laporan');
@@ -71,10 +78,10 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('kendala_penggunas');
-        Schema::dropIfExists('pesan_negos');
-        Schema::dropIfExists('pengajuan_mitras');
-        Schema::dropIfExists('kamars');
-        Schema::dropIfExists('kosts');
+        Schema::dropIfExists('kendala_pengguna');
+        Schema::dropIfExists('pesan_nego');
+        Schema::dropIfExists('pengajuan_mitra');
+        Schema::dropIfExists('kamar');
+        Schema::dropIfExists('kost');
     }
 };

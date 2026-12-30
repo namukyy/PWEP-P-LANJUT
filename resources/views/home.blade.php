@@ -6,22 +6,22 @@
 <!-- Hero Section (Figma: div.hero) -->
 <section class="hero-section">
     <div class="container">
-        <div class="row align-items-center g-5">
+        <div class="row align-items-center g-4 g-lg-5">
             <!-- Left Column: Copywriting & Search Bar -->
             <div class="col-lg-7">
                 <h1 class="hero-title mb-3">
-                    Kost di RT 07 Trini,<br>sudah dicek pengurus warga.
+                    Kost di RT 07<br>Trini, sudah dicek<br>pengurus warga.
                 </h1>
-                <p class="text-secondary fs-5 mb-4" style="line-height: 1.6; max-width: 540px;">
+                <p class="mb-4" style="color: #6B5D52; font-size: 14.5px; line-height: 1.6; max-width: 470px;">
                     Semua kost di Kosdedor terdaftar lewat admin dan memenuhi SOP lingkungan. Cari, bandingkan, lalu nego langsung dengan pemiliknya.
                 </p>
 
                 <!-- Search Bar Container (Figma: div.search) -->
-                <div class="bg-white p-2 rounded-3 border shadow-sm">
+                <div class="bg-white p-2 rounded-3" style="border: 1px solid var(--kd-border); max-width: 520px;">
                     <form action="{{ route('kost.index') }}" method="GET" class="row g-2 align-items-center">
                         <!-- Tipe Kost Dropdown -->
                         <div class="col-md-5 col-12">
-                            <select name="tipe" class="form-select border-0 bg-light py-2 rounded-3">
+                            <select name="tipe" class="form-select border-0 py-2 rounded-2" style="background: #F5EFE8; font-size: 13px; color: #3D2A1E;">
                                 <option value="Semua tipe">Semua tipe</option>
                                 <option value="Putra">Putra</option>
                                 <option value="Putri">Putri</option>
@@ -31,12 +31,12 @@
 
                         <!-- Harga Maksimal Input -->
                         <div class="col-md-4 col-12">
-                            <input type="number" name="harga_max" class="form-control border-0 bg-light py-2 rounded-3" placeholder="Harga maks. (Rp)">
+                            <input type="number" name="harga_max" class="form-control border-0 py-2 rounded-2" style="background: #F5EFE8; font-size: 13px; color: #3D2A1E;" placeholder="Harga maks. (Rp)">
                         </div>
 
                         <!-- Tombol Cari Kost -->
                         <div class="col-md-3 col-12">
-                            <button type="submit" class="btn btn-amber w-100 py-2 rounded-3 fw-bold">
+                            <button type="submit" class="btn btn-amber w-100 py-2 rounded-2 fw-bold" style="font-size: 13px;">
                                 Cari kost
                             </button>
                         </div>
@@ -46,37 +46,37 @@
 
             <!-- Right Column: Board Keunggulan (Figma: div.board) -->
             <div class="col-lg-5">
-                <div class="board-box shadow-sm">
+                <div class="board-box">
                     <!-- Item 1 -->
-                    <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="icon-circle-teal">
                             <i class="fa-solid fa-check"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold text-dark mb-1">Terverifikasi RT 07</h6>
-                            <p class="text-muted small mb-0">Pemilik mendaftar lewat admin</p>
+                            <div class="fw-bold" style="color: #3D2A1E; font-size: 13.5px;">Terverifikasi RT 07</div>
+                            <div class="text-muted" style="font-size: 12px;">Pemilik mendaftar lewat admin</div>
                         </div>
                     </div>
 
                     <!-- Item 2 -->
-                    <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="d-flex align-items-center gap-3 mb-3">
                         <div class="icon-circle-teal">
                             <i class="fa-regular fa-comment-dots"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold text-dark mb-1">Nego Langsung</h6>
-                            <p class="text-muted small mb-0">Pesan otomatis sudah terisi</p>
+                            <div class="fw-bold" style="color: #3D2A1E; font-size: 13.5px;">Nego Langsung</div>
+                            <div class="text-muted" style="font-size: 12px;">Pesan otomatis sudah terisi</div>
                         </div>
                     </div>
 
                     <!-- Item 3 -->
-                    <div class="d-flex align-items-start gap-3">
+                    <div class="d-flex align-items-center gap-3">
                         <div class="icon-circle-teal">
-                            <i class="fa-solid fa-location-dot"></i>
+                            <i class="fa-solid fa-location-dot" style="color: #C2410C;"></i>
                         </div>
                         <div>
-                            <h6 class="fw-bold text-dark mb-1">Hanya area Trini, Sleman</h6>
-                            <p class="text-muted small mb-0">Dekat, tetangga, mudah dicek</p>
+                            <div class="fw-bold" style="color: #3D2A1E; font-size: 13.5px;">Hanya area Trini, Sleman</div>
+                            <div class="text-muted" style="font-size: 12px;">Dekat, tetangga, mudah dicek</div>
                         </div>
                     </div>
                 </div>
@@ -88,28 +88,29 @@
 <!-- Section: Kost yang Masih Kosong (Figma: section) -->
 <section class="py-5">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-end mb-4">
-            <div>
-                <h3 class="fw-bold text-dark mb-0">Kost yang masih kosong</h3>
-            </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h4 class="fw-bold mb-0" style="color: #1E1611;">Kost yang masih kosong</h4>
             <a href="{{ route('kost.index') }}" class="btn btn-outline-teal px-3 py-1">
                 Lihat semua
             </a>
         </div>
 
-        <!-- Grid Cards (Figma: div#g-home) -->
+        <!-- Grid Cards (Figma: 3 cards) -->
         <div class="row g-4">
-            @forelse($kosts->take(4) as $kost)
-                <div class="col-lg-3 col-md-6">
+            @forelse($kosts->take(3) as $kost)
+                @php
+                    $cardBg = ($kost->bg_color && $kost->bg_color !== '#ccfbf1') ? $kost->bg_color : '#EDE0D4';
+                @endphp
+                <div class="col-lg-4 col-md-6">
                     <div class="kost-card">
                         <!-- Top Banner / Icon Preview -->
-                        <div class="kost-card-hero" style="background-color: {{ $kost->bg_color ?? '#ccfbf1' }};">
+                        <div class="kost-card-hero" style="background-color: {{ $cardBg }};">
                             <!-- Status Badge -->
                             <span class="badge-tersedia position-absolute top-0 start-0 m-3">
                                 {{ $kost->status }}
                             </span>
                             <!-- Favorite Button -->
-                            <button class="fav-btn" title="Simpan favorit" onclick="this.innerHTML = (this.innerHTML === '♥' ? '♡' : '♥')">
+                            <button type="button" class="fav-btn" title="Simpan favorit" onclick="event.preventDefault(); event.stopPropagation(); this.classList.toggle('is-fav'); this.innerHTML = this.classList.contains('is-fav') ? '♥' : '♡';">
                                 ♡
                             </button>
                             <!-- Big Emoji Icon (from Figma) -->
@@ -118,25 +119,22 @@
 
                         <!-- Card Body -->
                         <div class="p-3 d-flex flex-column flex-grow-1">
-                            <h5 class="fw-bold text-dark mb-1">
-                                <a href="{{ route('kost.show', $kost->id) }}" class="text-dark text-decoration-none">
+                            <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 15px;">
+                                <a href="{{ route('kost.show', $kost->id) }}" class="text-decoration-none stretched-link" style="color: #1E1611;">
                                     {{ $kost->nama_kost }}
                                 </a>
-                            </h5>
-                            <p class="text-muted small mb-2">{{ $kost->jarak_kampus }}</p>
+                            </h6>
+                            <p class="text-muted mb-2" style="font-size: 12px;">{{ $kost->jarak_kampus }}</p>
 
                             <div class="d-flex align-items-baseline gap-1 my-2">
-                                <span class="fw-bold fs-5" style="color: #0f766e;">Rp {{ number_format($kost->harga_per_bulan, 0, ',', '.') }}</span>
-                                <span class="text-muted small">/ bulan</span>
+                                <span class="fw-bold" style="color: #3D2A1E; font-size: 18px;">Rp {{ number_format($kost->harga_per_bulan, 0, ',', '.') }}</span>
+                                <span class="text-muted" style="font-size: 12px;">/ bulan</span>
                             </div>
 
-                            <div class="mt-auto pt-2 d-flex justify-content-between align-items-center">
+                            <div class="mt-auto pt-1">
                                 @if($kost->terverifikasi_rt)
                                     <span class="badge-verified-rt">Terverifikasi RT 07</span>
                                 @endif
-                                <a href="{{ route('kost.show', $kost->id) }}" class="btn btn-sm btn-outline-secondary rounded-pill px-3">
-                                    Detail
-                                </a>
                             </div>
                         </div>
                     </div>
@@ -153,36 +151,60 @@
 </section>
 
 <!-- Section: Kenapa Kosdedor (Figma: section) -->
-<section class="py-5 bg-white border-top border-bottom">
+<section class="pt-2 pb-5">
     <div class="container">
-        <h3 class="fw-bold text-dark mb-4">Kenapa Kosdedor</h3>
+        <h4 class="fw-bold mb-4" style="color: #1E1611;">Kenapa Kosdedor</h4>
         <div class="row g-4">
-            <!-- Feature 1 -->
             <div class="col-md-3 col-6">
-                <div class="p-3 border rounded-3 h-100 bg-light">
-                    <h6 class="fw-bold text-dark mb-2">Pemilik terverifikasi</h6>
-                    <p class="text-muted small mb-0">Admin memeriksa setiap pemilik sebelum kost tampil di web.</p>
+                <div class="kd-why-item">
+                    <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 13.5px;">Pemilik terverifikasi</h6>
+                    <p class="text-muted mb-0" style="font-size: 12px; line-height: 1.5;">Admin memeriksa setiap pemilik sebelum kost tampil.</p>
                 </div>
             </div>
-            <!-- Feature 2 -->
             <div class="col-md-3 col-6">
-                <div class="p-3 border rounded-3 h-100 bg-light">
-                    <h6 class="fw-bold text-dark mb-2">Status kamar terbaru</h6>
-                    <p class="text-muted small mb-0">Label tersedia atau penuh diperbarui langsung oleh pemilik.</p>
+                <div class="kd-why-item">
+                    <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 13.5px;">Status kamar terbaru</h6>
+                    <p class="text-muted mb-0" style="font-size: 12px; line-height: 1.5;">Label tersedia atau penuh diperbarui langsung oleh pemilik.</p>
                 </div>
             </div>
-            <!-- Feature 3 -->
             <div class="col-md-3 col-6">
-                <div class="p-3 border rounded-3 h-100 bg-light">
-                    <h6 class="fw-bold text-dark mb-2">Aturan kost jelas</h6>
-                    <p class="text-muted small mb-0">Jam malam dan aturan tamu terlihat sebelum Anda memutuskan.</p>
+                <div class="kd-why-item">
+                    <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 13.5px;">Aturan kost jelas</h6>
+                    <p class="text-muted mb-0" style="font-size: 12px; line-height: 1.5;">Jam malam dan aturan tamu terlihat sebelum Anda memutuskan.</p>
                 </div>
             </div>
-            <!-- Feature 4 -->
             <div class="col-md-3 col-6">
-                <div class="p-3 border rounded-3 h-100 bg-light">
-                    <h6 class="fw-bold text-dark mb-2">Ada admin saat butuh</h6>
-                    <p class="text-muted small mb-0">Ada kendala di web? Hubungi pengurus RT 07 kapan saja.</p>
+                <div class="kd-why-item">
+                    <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 13.5px;">Ada admin saat butuh</h6>
+                    <p class="text-muted mb-0" style="font-size: 12px; line-height: 1.5;">Ada kendala di web? Hubungi kami kapan saja.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Section: Laporkan Kendala (fitur laporan pengguna) -->
+<section class="pb-4">
+    <div class="container">
+        <div class="kd-cta-box">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-5">
+                    <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 15px;">Ada kendala di web?</h6>
+                    <p class="text-muted mb-0" style="font-size: 13px;">Laporkan ke admin RT 07. Laporan Anda akan tampil di dashboard admin.</p>
+                </div>
+                <div class="col-md-7">
+                    <form action="{{ route('kendala.store') }}" method="POST" class="row g-2">
+                        @csrf
+                        <div class="col-sm-4">
+                            <input type="text" name="nama_pelapor" class="form-control form-control-sm" placeholder="Nama Anda" value="{{ old('nama_pelapor') }}" required>
+                        </div>
+                        <div class="col-sm-6">
+                            <input type="text" name="laporan" class="form-control form-control-sm" placeholder="Tulis kendala yang Anda temui" value="{{ old('laporan') }}" maxlength="1000" required>
+                        </div>
+                        <div class="col-sm-2 d-grid">
+                            <button type="submit" class="btn btn-kd btn-sm">Kirim</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -190,17 +212,17 @@
 </section>
 
 <!-- Section: Punya Kost di RT 07? (Figma: div.box) -->
-<section class="py-5">
+<section class="pb-5">
     <div class="container">
-        <div class="card border-0 rounded-4 shadow-sm p-4 p-md-5" style="background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%); border: 1px solid #ccfbf1 !important;">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-4">
+        <div class="kd-cta-box">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
                 <div>
-                    <h4 class="fw-bold text-dark mb-2">Punya kost di RT 07?</h4>
-                    <p class="text-secondary mb-0">Ajukan diri ke admin. Setelah lolos SOP, akun pemilik Anda aktif.</p>
+                    <h6 class="fw-bold mb-1" style="color: #1E1611; font-size: 15px;">Punya kost di RT 07?</h6>
+                    <p class="text-muted mb-0" style="font-size: 13px;">Ajukan diri ke admin. Setelah lolos SOP, akun pemilik Anda aktif.</p>
                 </div>
                 <div>
-                    <a href="{{ route('mitra.create') }}" class="btn btn-amber px-4 py-3 fw-bold rounded-3 shadow-sm">
-                        Ajukan Jadi Mitra
+                    <a href="{{ route('mitra.create') }}" class="btn btn-kd px-4 py-2">
+                        Ajukan jadi mitra
                     </a>
                 </div>
             </div>

@@ -85,7 +85,7 @@
 
                     <!-- Daftar Kamar -->
                     @if($kost->kamars->count() > 0)
-                        <h5 class="fw-bold text-dark mb-3">Daftar Kamar Tersedia</h5>
+                        <h5 class="fw-bold text-dark mb-3">Daftar Kamar &amp; Status</h5>
                         <div class="table-responsive">
                             <table class="table align-middle">
                                 <thead class="table-light small">
@@ -93,17 +93,44 @@
                                         <th>Kode Kamar</th>
                                         <th>Harga Sewa</th>
                                         <th>Status</th>
+                                        <th class="text-end">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach($kost->kamars as $kamar)
+                                        @php
+                                            $badgeKamar = match ($kamar->status) {
+                                                \App\Models\Kamar::STATUS_TERSEDIA => 'badge-tersedia',
+                                                \App\Models\Kamar::STATUS_DIPESAN => 'badge-dipesan',
+                                                default => 'badge-penuh',
+                                            };
+                                        @endphp
                                         <tr>
                                             <td class="fw-bold">{{ $kamar->kode_kamar }}</td>
                                             <td style="color: #0f766e;" class="fw-bold">Rp {{ number_format($kamar->harga, 0, ',', '.') }}</td>
                                             <td>
-                                                <span class="{{ $kamar->status === 'Tersedia' ? 'badge-tersedia' : 'badge-penuh' }}">
+                                                <span class="{{ $badgeKamar }}">
                                                     {{ $kamar->status }}
                                                 </span>
+                                            </td>
+                                            <td class="text-end">
+                                                @if($kamar->status === \App\Models\Kamar::STATUS_TERSEDIA)
+                                                    @auth
+                                                        @if(auth()->user()->role === 'pengguna')
+                                                            <a href="{{ route('booking.create', $kamar->id) }}" class="btn btn-kd btn-sm px-3 py-1">
+                                                                <i class="fa-solid fa-calendar-check me-1"></i> Booking
+                                                            </a>
+                                                        @else
+                                                            <span class="text-muted small">-</span>
+                                                        @endif
+                                                    @else
+                                                        <a href="{{ route('login') }}" class="btn btn-outline-teal btn-sm px-3 py-1">
+                                                            Masuk untuk booking
+                                                        </a>
+                                                    @endauth
+                                                @else
+                                                    <span class="text-muted small">-</span>
+                                                @endif
                                             </td>
                                         </tr>
                                     @endforeach
@@ -151,8 +178,18 @@
                     <div class="mb-2">
                         <input type="text" name="whatsapp_pengirim" class="form-control form-control-sm" placeholder="Nomor WhatsApp Anda">
                     </div>
+                    <div class="mb-2">
+                        <select name="kode_kamar" class="form-select form-select-sm">
+                            <option value="">Pilih kamar (opsional)</option>
+                            @foreach($kost->kamars->where('status', 'Tersedia') as $kamar)
+                                <option value="{{ $kamar->kode_kamar }}" {{ old('kode_kamar') === $kamar->kode_kamar ? 'selected' : '' }}>
+                                    Kamar {{ $kamar->kode_kamar }} &mdash; Rp {{ number_format($kamar->harga, 0, ',', '.') }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
                     <div class="mb-3">
-                        <textarea name="pesan" rows="3" class="form-control form-control-sm" required placeholder="Contoh: Kamar B1 bisa kurang dari Rp 950.000 kalau sewa 6 bulan?"></textarea>
+                        <textarea name="pesan" rows="3" class="form-control form-control-sm" required placeholder="Contoh: Kamar B1 bisa kurang dari Rp 950.000 kalau sewa 6 bulan?">{{ old('pesan') }}</textarea>
                     </div>
                     <button type="submit" class="btn btn-amber w-100 fw-bold py-2 mb-2">
                         <i class="fa-solid fa-paper-plane me-1"></i> Kirim Pesan Nego

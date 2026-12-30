@@ -8,14 +8,14 @@ CREATE DATABASE IF NOT EXISTS `kost_trini` CHARACTER SET utf8mb4 COLLATE utf8mb4
 USE `kost_trini`;
 
 -- --------------------------------------------------------
--- 1. Struktur Tabel `kost`
+-- 1. Struktur Tabel `legacy_kost`
 -- --------------------------------------------------------
 DROP TABLE IF EXISTS `kost_fasilitas`;
 DROP TABLE IF EXISTS `fasilitas`;
-DROP TABLE IF EXISTS `kost`;
+DROP TABLE IF EXISTS `legacy_kost`;
 DROP TABLE IF EXISTS `admin_users`;
 
-CREATE TABLE `kost` (
+CREATE TABLE `legacy_kost` (
   `id` INT AUTO_INCREMENT PRIMARY KEY,
   `nama_kost` VARCHAR(150) NOT NULL,
   `tipe` ENUM('Putra', 'Putri', 'Campur') NOT NULL,
@@ -53,7 +53,7 @@ CREATE TABLE `kost_fasilitas` (
   `kost_id` INT NOT NULL,
   `fasilitas_id` INT NOT NULL,
   PRIMARY KEY (`kost_id`, `fasilitas_id`),
-  FOREIGN KEY (`kost_id`) REFERENCES `kost`(`id`) ON DELETE CASCADE,
+  FOREIGN KEY (`kost_id`) REFERENCES `legacy_kost`(`id`) ON DELETE CASCADE,
   FOREIGN KEY (`fasilitas_id`) REFERENCES `fasilitas`(`id`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
@@ -87,12 +87,8 @@ INSERT INTO `fasilitas` (`id`, `nama_fasilitas`, `kategori`, `icon`) VALUES
 (11, 'Kloset Duduk', 'Kamar Mandi', 'fa-toilet'),
 (12, 'Akses Bebas 24 Jam', 'Umum', 'fa-clock');
 
--- Admin Dummy (Password default: 'admin123')
-INSERT INTO `admin_users` (`id`, `username`, `password`, `nama_lengkap`) VALUES
-(1, 'admin', '$2y$10$wT.fBkWgP08e/GZszf1.5.kYjS9LwXJbV33/n1W/6Y0hC4wS9Wb.O', 'Administrator Trini');
-
 -- Data Dummy Kost Realistis di Area Trini Sleman
-INSERT INTO `kost` (`id`, `nama_kost`, `tipe`, `harga_per_bulan`, `alamat`, `area`, `jarak_kampus`, `ukuran_kamar`, `tipe_listrik`, `sisa_kamar`, `total_kamar`, `rating`, `deskripsi`, `foto_utama`, `whatsapp_pemilik`, `nama_pemilik`, `is_featured`) VALUES
+INSERT INTO `legacy_kost` (`id`, `nama_kost`, `tipe`, `harga_per_bulan`, `alamat`, `area`, `jarak_kampus`, `ukuran_kamar`, `tipe_listrik`, `sisa_kamar`, `total_kamar`, `rating`, `deskripsi`, `foto_utama`, `whatsapp_pemilik`, `nama_pemilik`, `is_featured`) VALUES
 (1, 'Kost Putri Trini Asri Eksklusif', 'Putri', 950000, 'Jl. Trini Indah No. 12, RT 03/RW 15, Sinduadi, Mlati, Sleman', 'Trini, Sinduadi', '3 Menit ke Kampus 1 UTY', '3 x 4 m', 'Token Sendiri', 2, 14, 4.9, 'Kost putri bersih, nyaman, dan sangat aman di area perumahan Trini. Dekat sekali dengan kampus UTY 1, minimarket, dan kuliner ringroad. Lingkungan tenang sangat kondusif untuk belajar.', 'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&auto=format&fit=crop&q=80', '6281234567801', 'Ibu Hj. Aminah', 1),
 
 (2, 'Pondok Trini Barokah Putra', 'Putra', 550000, 'Gg. Cendrawasih, Trini Kidul, Mlati, Sleman', 'Trini Kidul', '5 Menit ke Kampus 1 UTY', '3 x 3 m', 'Termasuk Listrik', 3, 10, 4.6, 'Kost putra hemat dan bersahabat dengan kantong mahasiswa. Sudah termasuk biaya listrik, air sumur jernih, dan fasilitas dapur bersama. Parkiran motor aman di dalam pagar.', 'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=800&auto=format&fit=crop&q=80', '6281234567802', 'Bapak Sumardi', 0),

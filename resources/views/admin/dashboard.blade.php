@@ -3,6 +3,26 @@
 @section('title', 'Dashboard Admin RT 07 - Kosdedor')
 
 @section('content')
+@php
+    $labelPayment = [
+        \App\Models\Payment::STATUS_PENDING => ['Menunggu', 'bg-warning text-dark'],
+        \App\Models\Payment::STATUS_PAID => ['Paid', 'bg-success'],
+        \App\Models\Payment::STATUS_FAILED => ['Gagal', 'bg-danger'],
+        \App\Models\Payment::STATUS_EXPIRED => ['Kedaluwarsa', 'bg-secondary'],
+        \App\Models\Payment::STATUS_REFUNDED => ['Refunded', 'bg-info text-dark'],
+    ];
+    $labelBookingAdmin = [
+        \App\Models\Booking::STATUS_PENDING_PAYMENT => ['Menunggu pembayaran', 'bg-warning text-dark'],
+        \App\Models\Booking::STATUS_MENUNGGU_KONFIRMASI => ['Menunggu konfirmasi', 'bg-primary'],
+        \App\Models\Booking::STATUS_CONFIRMED => ['Confirmed', 'bg-success'],
+        \App\Models\Booking::STATUS_COMPLETED => ['Selesai', 'bg-secondary'],
+        \App\Models\Booking::STATUS_EXPIRED => ['Expired', 'bg-secondary'],
+        \App\Models\Booking::STATUS_CANCELLED => ['Dibatalkan', 'bg-danger'],
+        \App\Models\Booking::STATUS_REJECTED => ['Ditolak pemilik', 'bg-danger'],
+        \App\Models\Booking::STATUS_REFUNDED => ['Refunded', 'bg-info text-dark'],
+    ];
+@endphp
+
 <div class="container py-5">
     <!-- Header Admin -->
     <div class="mb-4">
@@ -65,6 +85,7 @@
                             <td class="ps-4 fw-bold text-dark">
                                 {{ $p->nama_pemilik }}
                                 <div class="small text-muted fw-normal"><i class="fa-brands fa-whatsapp text-success"></i> {{ $p->whatsapp }}</div>
+                                <div class="small text-muted fw-normal"><i class="fa-regular fa-envelope"></i> {{ $p->email ?: 'Email belum diisi' }}</div>
                             </td>
                             <td class="fw-semibold">{{ $p->nama_kost }} ({{ $p->jumlah_kamar }} kamar)</td>
                             <td class="small text-muted">{{ $p->alamat }}</td>
@@ -101,6 +122,91 @@
                     @empty
                         <tr>
                             <td colspan="5" class="text-center py-4 text-muted">Tidak ada pengajuan pemilik kost.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Section: Transaksi & Refund -->
+    <div class="card border-0 shadow-sm rounded-4 overflow-hidden bg-white mb-5">
+        <div class="p-4 border-bottom d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h4 class="fw-bold text-dark mb-0">
+                Transaksi &amp; refund
+                @if(($refundMenunggu ?? 0) > 0)
+                    <span class="badge bg-danger rounded-pill ms-2">{{ $refundMenunggu }} perlu refund</span>
+                @endif
+            </h4>
+            <small class="text-muted">Refund diproses untuk booking yang ditolak pemilik atau pembayaran yang masuk setelah booking kedaluwarsa/dibatalkan.</small>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light small text-muted">
+                    <tr>
+                        <th class="ps-4">Order ID</th>
+                        <th>Booking / Kost</th>
+                        <th>Penyewa</th>
+                        <th>Nominal</th>
+                        <th>Metode</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($payments ?? [] as $payment)
+                        @php
+                            $bookingPayment = $payment->booking;
+                            [$labelPay, $kelasPay] = $labelPayment[$payment->status] ?? [$payment->status, 'bg-secondary'];
+                            [$labelBook, $kelasBook] = $labelBookingAdmin[$bookingPayment?->status ?? ''] ?? ['-', 'bg-secondary'];
+                            $bisaRefund = $payment->status === \App\Models\Payment::STATUS_PAID
+                                && in_array($bookingPayment?->status, [
+                                    \App\Models\Booking::STATUS_REJECTED,
+                                    \App\Models\Booking::STATUS_EXPIRED,
+                                    \App\Models\Booking::STATUS_CANCELLED,
+                                ], true);
+                        @endphp
+                        <tr>
+                            <td class="ps-4">
+                                <div class="fw-bold text-dark small">{{ $payment->order_id }}</div>
+                                <div class="text-muted small">{{ $payment->created_at?->format('d M Y H:i') }}</div>
+                            </td>
+                            <td class="small">
+                                <div class="fw-semibold">{{ $bookingPayment?->kode_booking ?? '-' }}</div>
+                                <div class="text-muted">
+                                    {{ $bookingPayment?->kost?->nama_kost ?? '-' }} &middot; Kamar {{ $bookingPayment?->kamar?->kode_kamar ?? '-' }}
+                                </div>
+                            </td>
+                            <td class="small">
+                                {{ $bookingPayment?->nama_penyewa ?? '-' }}
+                                <div class="text-muted">{{ $bookingPayment?->email }}</div>
+                            </td>
+                            <td class="small fw-semibold">Rp {{ number_format($payment->amount, 0, ',', '.') }}</td>
+                            <td class="small">{{ $payment->method ?: '-' }}</td>
+                            <td>
+                                <span class="badge {{ $kelasPay }} badge-status">{{ $labelPay }}</span>
+                                <div class="mt-1">
+                                    <span class="badge {{ $kelasBook }} badge-status">{{ $labelBook }}</span>
+                                </div>
+                            </td>
+                            <td class="text-end pe-4">
+                                @if($bisaRefund)
+                                    <form action="{{ route('admin.payment.refund', $payment->id) }}" method="POST" class="d-inline"
+                                          onsubmit="return confirm('Proses refund Rp {{ number_format($payment->amount, 0, ',', '.') }} untuk {{ $payment->order_id }} melalui Midtrans?');">
+                                        @csrf
+                                        <button type="submit" class="btn btn-sm btn-danger rounded-pill px-3">
+                                            Proses Refund
+                                        </button>
+                                    </form>
+                                @else
+                                    <span class="text-muted small">-</span>
+                                @endif
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="text-center py-4 text-muted">Belum ada transaksi pembayaran.</td>
                         </tr>
                     @endforelse
                 </tbody>

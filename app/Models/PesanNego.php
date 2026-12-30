@@ -9,6 +9,9 @@ class PesanNego extends Model
 {
     use HasFactory;
 
+    // Nama tabel ditulis eksplisit (tunggal), tidak memakai pluralisasi otomatis Eloquent.
+    protected $table = 'pesan_nego';
+
     protected $guarded = [];
 
     public function kost()

@@ -1,8 +1,8 @@
 <?php
 /**
  * Laravel - Web Pencarian Kost Trini (Kosdedor)
- * Redirect otomatis ke folder public untuk lingkungan web server Laragon/XAMPP
+ * Front controller untuk lingkungan web server Laragon/XAMPP yang
+ * document root-nya masih menunjuk ke root proyek.
  */
 
-header('Location: public/');
-exit;
+require __DIR__.'/public/index.php';
